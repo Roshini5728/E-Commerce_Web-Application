@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - ShopEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="form-container">
+    <h1>Checkout</h1>
+
+    {% for message in get_flashed_messages() %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    {% for item in items %}
+        <p>{{ item.name }} × {{ item.quantity }}</p>
+    {% endfor %}
+
+    <h2>Total: ₹{{ "%.2f"|format(total) }}</h2>
+
+    <p>This is a demo checkout. No real payment will be collected.</p>
+
+    <form method="POST" onsubmit="return confirmOrder()">
+        <button type="submit">Place Order</button>
+    </form>
+
+    <a href="/cart">Back to Cart</a>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

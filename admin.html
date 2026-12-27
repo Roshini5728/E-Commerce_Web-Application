@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - ShopEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Admin Dashboard</h1>
+
+    {% for message in get_flashed_messages() %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    <h2>Add New Product</h2>
+
+    <form method="POST" class="admin-form">
+        <input type="hidden" name="action" value="add">
+        <input name="name" placeholder="Product Name" required>
+        <input name="description" placeholder="Description">
+        <input type="number" name="price" placeholder="Price" min="0" step="0.01" required>
+        <input type="number" name="stock" placeholder="Stock" min="0" required>
+        <input name="category" placeholder="Category">
+        <input name="image" placeholder="Image URL">
+        <button type="submit">Add Product</button>
+    </form>
+
+    <h2>Manage Products</h2>
+
+    {% for product in products %}
+    <div class="order-card">
+        <h3>{{ product.name }}</h3>
+        <p>₹{{ product.price }} | Stock: {{ product.stock }}</p>
+
+        <form method="POST" onsubmit="return confirmDelete()">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <button class="delete-btn" type="submit">Delete</button>
+        </form>
+    </div>
+    {% endfor %}
+
+    <h2>Manage Orders</h2>
+
+    {% for order in orders %}
+    <div class="order-card">
+        <h3>Order #{{ order.id }}</h3>
+        <p>Customer: {{ order.customer }}</p>
+        <p>Total: ₹{{ order.total_amount }}</p>
+        <p>Current Status: {{ order.status }}</p>
+
+        <form method="POST">
+            <input type="hidden" name="action" value="status">
+            <input type="hidden" name="order_id" value="{{ order.id }}">
+
+            <select name="status">
+                {% for status in ['Pending','Confirmed','Shipped','Delivered','Cancelled'] %}
+                <option value="{{ status }}" {% if order.status == status %}selected{% endif %}>
+                    {{ status }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Update Status</button>
+        </form>
+    </div>
+    {% endfor %}
+
+    <a href="/logout">Logout</a>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

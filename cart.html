@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart - ShopEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>My Shopping Cart</h1>
+
+    {% for message in get_flashed_messages() %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    {% for item in items %}
+    <div class="cart-item">
+        <div>
+            <h3>{{ item.name }}</h3>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>Price: ₹{{ item.price }}</p>
+            <p>Subtotal: ₹{{ "%.2f"|format(item.subtotal) }}</p>
+        </div>
+        <a href="/remove-from-cart/{{ item.id }}">Remove</a>
+    </div>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endfor %}
+
+    <h2>Total: ₹{{ "%.2f"|format(total) }}</h2>
+
+    {% if items %}
+        <a class="btn" href="/checkout">Proceed to Checkout</a>
+    {% endif %}
+
+    <a href="/products">Continue Shopping</a>
+</div>
+</body>
+</html>

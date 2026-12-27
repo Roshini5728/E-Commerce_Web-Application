@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders - ShopEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>My Orders</h1>
+
+    {% for order in orders %}
+    <div class="order-card">
+        <h3>Order #{{ order.id }}</h3>
+        <p>Total: ₹{{ order.total_amount }}</p>
+        <p>Status: <strong>{{ order.status }}</strong></p>
+        <p>Date: {{ order.created_at }}</p>
+    </div>
+    {% else %}
+        <p>You haven't placed any orders yet.</p>
+    {% endfor %}
+
+    <a class="btn" href="/products">Shop More</a>
+</div>
+</body>
+</html>
